@@ -62,7 +62,7 @@ class Net:
     def backprop(self, X, y):
         H, p = self.forward(X)
         n = len(y)
-        e = p - y                              # blame of the output neuron
+        e = p - y                              # blame δ of the output score
         D = np.outer(e, self.v) * H * (1 - H)  # blame of the hidden neurons
         return Net(D.T @ X / n, D.mean(axis=0), H.T @ e / n, e.mean())
 

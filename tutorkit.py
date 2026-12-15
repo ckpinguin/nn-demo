@@ -5,8 +5,13 @@ Every step is a page: plots on the left, text on the right, Back / Next undernea
 progress bar that shows the parts of the course. A course creates a Course, registers its
 pages with @course.step("title") and calls course.run(). Import this module before pyplot.
 A page that needs a slow computation first names it: @course.step("title", prepare=function).
+
+Two kinds of explanation appear when the mouse is over a text: glossary entries, for words and
+signs found in any text, also listed under the text of every page that mentions them, and hover
+symbols, for the letters of the maths, found only between $ signs and never listed.
 """
 import argparse
+import functools
 import re
 import sys
 from collections import namedtuple
@@ -120,16 +125,34 @@ def wrap(text, width):
 
 # --- The course: a list of pages, grouped into parts ---
 Step = namedtuple("Step", "part title page prepare")     # prepare: None, or the page's slow computation
+MATH = re.compile(r"\$[^$]*\$")
+
+
+@functools.lru_cache(maxsize=None)
+def glossary_regex(pattern):
+    """A glossary pattern as the window finds it: no letter right before or after it, checked on a side where
+    the match itself begins or ends with a letter. So "loss" is not found in "glossy", but ".T" is in "W.T"."""
+    return re.compile(rf"(?:(?<![A-Za-z])|(?![A-Za-z]))(?:{pattern})(?:(?![A-Za-z])|(?<![A-Za-z]))")
+
+
+@functools.lru_cache(maxsize=None)
+def symbol_regex(letter):
+    """A hover symbol as the window finds it inside maths: no letter or backslash right before it, no letter or
+    digit right after it. So "w" is found in "w_1" and "2w", but not in "weight", and "h_1" not in "h_12"."""
+    return re.compile(rf"(?<![A-Za-z\\]){re.escape(letter)}(?![A-Za-z0-9])")
 
 
 class Course:
-    def __init__(self, title, glossary, sliders, doc, *, name):
-        """glossary: [(pattern, symbol, meaning, formula, details)], explained under the text of every page
-        that mentions the pattern. sliders: {key: (low, high, start, label, format[, step])} for the shared knobs.
+    def __init__(self, title, glossary, sliders, doc, *, name, symbols=()):
+        """glossary: [(pattern, symbol, meaning, formula, details)], found in any text, explained on hover and
+        under the text of every page that mentions the pattern. symbols: [(letter, symbol, meaning, details)],
+        the letters of the maths, like "w" or "h_1", found only between $ signs and explained only on hover.
+        sliders: {key: (low, high, start, label, format[, step])} for the shared knobs.
         name: a short word for file names, like "nn_tutor"."""
         if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
             raise ValueError(f"course name {name!r}: use only small letters, digits and _")
         self.title, self.name, self.glossary, self.slider_specs, self.doc = title, name, glossary, sliders, doc
+        self.symbols = list(symbols)
         self.steps = []                  # Step(part, title, page, prepare)
         self.parts = []
         self.tutor = None
@@ -152,9 +175,34 @@ class Course:
 
     def glossary_in(self, text):
         """The glossary entries a text mentions, in order of first appearance."""
-        found = [(match.start(), entry) for entry in self.glossary
-                 if (match := re.search(rf"(?<![A-Za-z])(?:{entry[0]})(?![A-Za-z])", text))]
+        return [entry for _, entry in sorted(self._glossary_found(text), key=lambda f: f[0])]
+
+    def explained_in(self, text):
+        """Everything the popup explains for a text: its glossary entries and hover symbols, in order of first
+        appearance, each as (symbol, meaning, formula, details). A hover symbol is left out when a glossary entry
+        with the same symbol is already there, like L next to the word loss."""
+        found = [(at, entry[1:]) for at, entry in self._glossary_found(text)]
+        shown = {symbol for _, (symbol, *_) in found}
+        found += [(at, (symbol, meaning, "", details))
+                  for at, (_, symbol, meaning, details) in self._symbols_found(text) if symbol not in shown]
         return [entry for _, entry in sorted(found, key=lambda f: f[0])]
+
+    def _glossary_found(self, text):
+        return [(match.start(), entry) for entry in self.glossary
+                if (match := glossary_regex(entry[0]).search(text))]
+
+    def _symbols_found(self, text):
+        """Longer symbols are looked for first. A letter inside one of them, like the y of \\hat{y}, does not count."""
+        first = {}                       # letter: (position, entry), where its first piece of maths mentions it
+        for math in MATH.finditer(text):
+            taken = []
+            for entry in sorted(self.symbols, key=lambda entry: len(entry[0]), reverse=True):
+                places = [match.span() for match in symbol_regex(entry[0]).finditer(math.group())
+                          if not any(start <= match.start() < end for start, end in taken)]
+                taken += places
+                if places and entry[0] not in first:
+                    first[entry[0]] = (math.start() + places[0][0], entry)
+        return list(first.values())
 
     def run(self):
         parser = argparse.ArgumentParser(description=self.doc, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -319,7 +367,7 @@ class Tutor:
         """Explain the abbreviations in the text under the mouse in a popup."""
         if self.hoverable is None:               # after drawing, so tick labels exist too
             self.hoverable = [(text, entries) for text in self.fig.findobj(Text)
-                              if text is not self.popup and (entries := self.course.glossary_in(text.get_text()))]
+                              if text is not self.popup and (entries := self.course.explained_in(text.get_text()))]
         text, entries = next(((text, entries) for text, entries in self.hoverable if text.contains(event)[0]),
                              (None, None))
         if text is self.hovered:
@@ -328,12 +376,18 @@ class Tutor:
         if text is not None:
             x, y = self.fig.transFigure.inverted().transform((event.x, event.y))
             right, top = x > 0.5, y > 0.5        # open towards the middle of the window
-            popup = "\n\n".join(wrap(rf"$\mathbf{{{symbol}}}$ {meaning}" f"\n{formula}\n{details}", 56)
-                                for _, symbol, meaning, formula, details in entries)
-            self.popup.set(text=popup, x=x - 0.01 if right else x + 0.01, y=y - 0.02 if top else y + 0.02,
+            self.popup.set(text=self.popup_text(entries), x=x - 0.01 if right else x + 0.01,
+                           y=y - 0.02 if top else y + 0.02,
                            ha="right" if right else "left", va="top" if top else "bottom")
         self.popup.set_visible(text is not None)
         self.fig.canvas.draw_idle()
+
+    @staticmethod
+    def popup_text(entries):
+        """The popup for explanations (symbol, meaning, formula, details). A hover symbol has no formula."""
+        blocks = (filter(None, (rf"$\mathbf{{{symbol}}}$ {meaning}", formula, details))
+                  for symbol, meaning, formula, details in entries)
+        return "\n\n".join(wrap("\n".join(block), 56) for block in blocks)
 
     def disconnect_handlers(self, artist):
         """3D axes connect mouse handlers to the canvas that would outlive artist.remove() and then crash."""

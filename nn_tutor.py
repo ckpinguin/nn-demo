@@ -79,45 +79,85 @@ SLIDERS = {     # key: (low, high, start, label, format)
 GLOSSARY = [    # (pattern, symbol, meaning, formula, details)
     (r"\\sigma|σ", r"\sigma", "sigmoid, squashes any score into a number between 0 and 1",
      r"$\sigma(z) = 1 / (1 + e^{-z})$",
-     "Exactly 0.5 at z = 0. Close to 0 far below, close to 1 far above, but it never reaches 0 or 1. "
-     "Also called the logistic function."),
+     "Exactly 0.5 for a score of 0. Close to 0 for very negative scores, close to 1 for very positive ones. "
+     "It never reaches 0 or 1. Also called the logistic function."),
     (r"e\^", "e", "Euler's number, about 2.718",
      r"$e^{2} = e \cdot e = 7.39$,   $e^{0} = 1$,   $e^{-2} = 1 / e^{2} = 0.14$",
-     "A constant like π. e to the power of a big number is huge, to the power of a very negative "
-     "number it is tiny, but always positive."),
+     "A fixed number, like π. e to the power of a big number is huge. To the power of a very negative number "
+     "it is tiny, but still positive."),
     (r"\\ln", r"\ln", "natural logarithm, undoes e to the power of",
      r"$\ln(e^{x}) = x$,   $\ln 1 = 0$,   $\ln 0.5 = -0.69$",
-     "Negative for numbers between 0 and 1, and it heads to minus infinity as the number shrinks to 0."),
+     "Negative for numbers between 0 and 1. It gets more and more negative as the number shrinks to 0."),
     (r"\\sum", r"\sum", "sum: add up the term for every afternoon",
      r"$\sum a_i = a_1 + a_2 + \dots + a_n$",
-     "The index i counts through all n afternoons. Divided by n, the sum becomes the average."),
+     "The letter i counts through all n afternoons. Divided by n, the sum becomes the average."),
     (r"\\eta|η", r"\eta", "learning rate, the step size of gradient descent",
      r"knob $\leftarrow$ knob $-\ \eta \cdot$ slope",
-     "Too small and training crawls. Too big and the steps overshoot, jump around, or push the neurons "
-     "into the flat ends of the sigmoid, where learning stops."),
+     "Too small and training crawls. Too big and the steps go too far and jump back and forth. They can also push "
+     "the neurons into the flat ends of the sigmoid, where learning stops."),
     (r"[Ll]oss", "L", "loss, the average penalty for the chances given to what really happened",
      r"$L = \frac{1}{n} \sum (-\ln q_i)$",
      "Also called log-loss or cross-entropy. 0 would mean every afternoon got chance 1 for the real "
-     "vote. Always saying 50% gives ln 2 = 0.69. Confident mistakes make it explode."),
+     "vote. Always saying 50% gives ln 2 = 0.69. Confident mistakes make it shoot up."),
     (r"[Gg]radient", "gradient", "the list of the slopes of the loss, one for every knob",
      r"$(\mathrm{slope\ for\ } w_1,\ \mathrm{slope\ for\ } b_1,\ \dots)$",
      "It points in the direction in which the loss grows fastest. Gradient descent steps the "
      "opposite way, downhill."),
-    (r"[Aa]ccuracy", "accuracy", "share of the afternoons classified correctly",
+    (r"[Aa]ccuracy", "accuracy", "share of afternoons the network gets right",
      r"$\mathrm{accuracy} = \mathrm{correct} / n$",
-     "Easy to read, but coarse: it ignores how sure the network was. A 51% and a 99% answer count the "
+     "Easy to read, but rough: it ignores how sure the network was. A 51% and a 99% answer count the "
      "same as long as they are on the right side of 50%."),
-    (r"ReLU", "ReLU", "rectified linear unit, an activation function: negative scores become 0",
+    (r"ReLU", "ReLU", "rectified linear unit, a switch: negative scores become 0",
      r"$\mathrm{ReLU}(z) = \max(0,\ z)$",
-     "The most common activation in modern networks: fast to compute, and its slope is 1 for every "
-     "positive score, so learning signals don't fade in deep networks."),
+     "The most common switch in modern networks, because it is fast to compute. Its slope is 1 for every "
+     "positive score, so slopes don't fade in networks with many layers."),
     (r"[Oo]verfitting", "overfitting", "learning the training examples by heart, noise included",
      r"training loss $\downarrow$,   test loss $\uparrow$",
      "The network gets better on the afternoons it trains on and worse on new ones. Fewer knobs, more "
-     "data, stopping early or punishing big weights help."),
+     "afternoons, stopping early or punishing big weights help."),
 ]
 
-course = Course("Neural networks, step by step", GLOSSARY, SLIDERS, __doc__, name="nn_tutor")
+SYMBOLS = [     # (letter, symbol, meaning, details): the letters and signs of the maths, explained on hover only
+    ("x", "x", "input: the temperature as a small number around 0",
+     "From step 3: x = (temperature − 22) ÷ 4, so 26 °C gives x = 1. From step 25 on, x₁ is the temperature "
+     "and x₂ the humidity."),
+    ("y", "y", "the staff's real vote: 1 comfortable, 0 not comfortable",
+     "From step 1. On the plots, comfortable afternoons sit at y = 1, the others at y = 0."),
+    (r"\hat{y}", r"\hat{y}", "the neuron's vote, its guess: 1 or 0",
+     "From step 6. The hat means guessed: ŷ = 1 says the neuron votes comfortable."),
+    ("w", "w", "weight: how strongly the input counts",
+     "From step 4. With w = 2, the score grows by 2 when x grows by 1. w₁ and w₂ belong to hidden "
+     "neurons 1 and 2, and from step 25 on to the inputs x₁ and x₂."),
+    ("b", "b", "bias: a number added to the score",
+     "From step 5. b = 2 lifts every score by 2, which moves the crossing point. b₁ and b₂ belong to "
+     "hidden neurons 1 and 2."),
+    ("z", "z", "score: weight times input, plus the bias",
+     "From step 4. w = 2, x = 1 and b = −1 give z = 1. A switch turns the score into a vote or a chance."),
+    ("p", "p", "the chance of comfortable, the network's answer",
+     "From step 7. It lies between 0 and 1: p = 0.8 means an 80% chance."),
+    ("h", "h", "answer of a hidden neuron, between 0 and 1",
+     "From step 12. h₁ is the answer of hidden neuron 1, h₂ that of neuron 2. h₁ = 0.9 means neuron 1 "
+     "is fairly sure it is warm enough."),
+    ("v", "v", "weight of the output neuron for a hidden answer",
+     "From step 13. v₁ multiplies h₁, and v₂ multiplies h₂."),
+    ("c", "c", "bias of the output neuron", "From step 13: p = σ(v₁h₁ + v₂h₂ + c)."),
+    ("q", "q", "the chance the network gave to what really happened",
+     "From step 17. If the staff said comfortable, q = p, otherwise q = 1 − p. With p = 0.8: q = 0.8 or 0.2."),
+    ("L", "L", "the loss: the average penalty of all afternoons",
+     "From step 18. The lower, the better. Always saying 50% gives L = 0.69."),
+    ("n", "n", "the number of afternoons", "From step 18: n = 140 training afternoons."),
+    ("i", "i", "the number of an afternoon: 1, 2, 3 … up to n", "From step 18. q₃ is the q of afternoon 3."),
+    (r"\cdot", r"\cdot", "times: w · x means w × x",
+     "From step 4. Two letters side by side mean times as well: v₁h₁ is v₁ · h₁."),
+    (r"\geq", r"\geq", "at least: z ≥ 0 means z is 0 or more",
+     "From step 6: the neuron votes comfortable if z ≥ 0."),
+    (r"\approx", r"\approx", "about, nearly equal", "From step 13. h₁ ≈ 0 means h₁ is close to 0."),
+    (r"\leftarrow", r"\leftarrow", "becomes: the left side gets the value on the right",
+     "From step 20. knob ← knob − η · slope moves the knob one step downhill."),
+    (r"\max", r"\max", "the bigger of the numbers", "From step 36. max(0, z) is z if z is positive, otherwise 0."),
+]
+
+course = Course("Neural networks, step by step", GLOSSARY, SLIDERS, __doc__, name="nn_tutor", symbols=SYMBOLS)
 step, no = course.step, course.no
 
 
@@ -177,16 +217,17 @@ def page_question(t):
     ax.legend(loc="upper center", ncols=2, frameon=False, fontsize=10.5)
     t.write(
         H("What we want"),
-        "Every dot is one afternoon in an office. It shows the temperature at 3 pm and how the staff "
-        "voted: blue means comfortable, orange means not comfortable.",
+        "Every dot is one afternoon in an office. It shows the temperature at 3 pm and how the staff voted.",
+        "The vote $y$ is 1 for comfortable (blue) and 0 for not comfortable (orange). Squares are kept aside "
+        "for a test (next page).",
         "Too cold is uncomfortable, too warm as well. In between most people are happy, but not always.",
         "We want a machine that reads the thermometer and tells us the chance that the afternoon feels "
-        "comfortable. We will build it out of artificial neurons: a neural network.",
+        "comfortable. We will build it out of small calculators called artificial neurons: a neural network.",
         H("How this course works"),
         "In very small steps. Click Next or press the → key to go on, and ← to go back. Many steps have "
         "sliders and buttons: play with them, nothing can break.",
-        "Symbols and special words are explained at the bottom of a page. Hover over them with the mouse "
-        "for more details.",
+        "Hover over a symbol or special word with the mouse to see what it means. Many are also listed at the "
+        "bottom of a page.",
         Box("no maths needed beyond $+$, $-$, $\\times$ and $\\div$"),
     )
 
@@ -223,12 +264,12 @@ def page_examples(t):
         "A model is a recipe that turns an input into an answer, here: temperature in, chance of "
         "'comfortable' out.",
         "Inside the recipe are numbers we can change, the knobs. Turn them, and the answers change.",
-        "Training means: turn the knobs until the model's answers fit the examples, the afternoons where "
-        "we already know how the staff voted. Then the model can answer for new afternoons too.",
+        "Training means: turn the knobs until the model's answers fit the examples. The examples are afternoons "
+        "where we already know how the staff voted. Then the model can answer for new afternoons too.",
         H("Training and test data"),
         f"Before training, {n_test} of the {n + n_test} afternoons are put aside (squares on the first page). "
         f"The model never sees them while it learns, only the other {n}.",
-        "At the end they show honestly how well the model works on afternoons it has never seen, just "
+        "At the end, they show honestly how well the model works on afternoons it has never seen. That's "
         "like an exam with new questions.",
         Box(f"{n} afternoons to learn from, {n_test} for the test"),
     )
@@ -265,12 +306,13 @@ def page_rescale(t):
         "Before a neuron sees the temperature, we turn it into a small number around 0. Neurons work best "
         "that way, and the numbers are easier to compute with:",
         M(r"$x = \dfrac{\mathrm{temperature} - 22}{4}$"),
+        "In words: subtract 22, then divide by 4.",
         "• 22 °C becomes $x = 0$, about the middle of the data.",
         "• Every 4 °C warmer adds 1: 26 °C becomes 1, 30 °C becomes 2.",
         "• Colder than 22 °C gives negative numbers: 18 °C becomes −1.",
         "It's like measuring the same thing with a different ruler: the dots stay where they are, only the "
         "numbers change. And from $x$ we can always go back to °C.",
-        "From now on the neuron sees $x$. The plots keep showing °C at the bottom and $x$ at the top.",
+        "From now on the neuron's input is $x$. The plots keep showing °C at the bottom and $x$ at the top.",
         Box(r"24.6 °C:  $x = (24.6 - 22) \div 4 = 0.65$"),
     )
 
@@ -298,12 +340,13 @@ def page_weight(t):
         "A neuron starts with a very simple calculation: it multiplies its input by a number, the "
         "weight $w$.",
         M(r"$z = w \cdot x$"),
-        "The result $z$ is called the score. The line shows the score for every temperature. Move the slider:",
+        "The dot $\\cdot$ means ×. The result $z$ is called the score. The line shows the score for every "
+        "temperature. Move the slider:",
         "• $w$ positive: the warmer, the higher the score.",
         "• $w$ negative: the warmer, the lower the score.",
         "• $w = 0$: the temperature doesn't matter at all.",
-        "• The bigger the weight (ignoring its sign), the steeper the line: small temperature changes make "
-        "a big difference.",
+        "• The further the weight is from 0, the steeper the line: small temperature changes make a big "
+        "difference.",
         H("A problem"),
         "At 22 °C, $x = 0$, so the score is always 0, whatever the weight. All lines go through that point. "
         "That's too rigid: the neuron needs a second knob.",
@@ -340,6 +383,7 @@ def page_bias(t):
     t.write(
         "The second knob is simply added to the score: the bias $b$.",
         M(r"$z = w \cdot x + b$"),
+        "In words: the score is the weight times the input, plus the bias.",
         "• $b$ lifts the whole line up or pushes it down, without changing its steepness.",
         "• That moves the point where the score crosses 0 (dashed line).",
         "The crossing point matters: on one side the score is positive (blue band), on the other side "
@@ -375,6 +419,7 @@ def page_switch(t):
     t.write(
         "Now the neuron makes a decision. A switch turns the score into a vote:",
         M(r"$\hat{y} = 1$ (comfortable)  if  $z \geq 0$,   otherwise  $\hat{y} = 0$"),
+        "In words: a score of 0 or more means comfortable, a negative score means not comfortable.",
         r"The little hat on $\hat{y}$ means: the neuron's guess. Plain $y$ is the real vote of the staff.",
         "The purple line is the neuron's vote for every temperature. Red rings mark afternoons where it "
         "disagrees with the staff.",
@@ -387,12 +432,12 @@ def page_switch(t):
 
 @step("A soft switch: the sigmoid")
 def page_sigmoid(t):
-    ax = style(t.axes(t.content(slider_rows=1)), title="Hard switch vs. soft switch")
+    ax = style(t.axes(t.content(slider_rows=1)), title="Hard switch and soft switch")
     grid = np.linspace(-7, 7, 400)
     ax.plot([-7, 0, 0, 7], [0, 0, 1, 1], color="#999", linewidth=2, linestyle="--", label="hard switch")
     ax.plot(grid, sigmoid(grid), color=C_NET, linewidth=3, label=r"soft switch: sigmoid $\sigma(z)$")
     ax.axhline(0.5, color="#bbb", linewidth=1)
-    ax.set(xlim=(-7, 7), ylim=(-0.05, 1.08), xlabel="score $z$", ylabel="output")
+    ax.set(xlim=(-7, 7), ylim=(-0.05, 1.08), xlabel="score $z$", ylabel="answer")
     guide, = ax.plot([], [], color=C_NET, linestyle=":", linewidth=1.5)
     dot, = ax.plot([], [], "o", color=C_NET, markersize=11, zorder=5)
     ax.legend(loc="center right", frameon=False, fontsize=11)
@@ -409,13 +454,13 @@ def page_sigmoid(t):
     t.write(
         "The hard switch jumps from 0 to 1. It can't say 'probably', and an afternoon just below the "
         "border gets the same 0 as a freezing one.",
-        "The sigmoid σ is a soft switch. It bends the score smoothly into a number between 0 and 1:",
+        "The sigmoid σ is a soft switch. It squashes the score smoothly into a number between 0 and 1:",
         M(r"$\sigma(z) = \dfrac{1}{1 + e^{-z}}$"),
         "You don't need to compute it by hand. Just remember its shape, and move the slider:",
         "• very negative score: close to 0,",
         "• score 0: exactly 0.5, a coin flip,",
         "• very positive score: close to 1.",
-        "It never quite reaches 0 or 1, so we can read it as a chance:",
+        "It never quite reaches 0 or 1, so we can read it as a chance, also called a probability:",
         Box(r"$p = \sigma(z)$ = chance of 'comfortable'"),
     )
 
@@ -456,9 +501,9 @@ def page_neuron(t):
         p_text.set_color(C_YES if p >= 0.5 else C_NO)
         truth = "comfortable" if Y[i] else "not comfortable"
         lines[0].set_text(f"Afternoon {i + 1} of {n}: {T[i]:.1f} °C, the staff said: {truth}")
-        lines[1].set_text(rf"1. rescale:  $x = ({T[i]:.1f} - 22) \div 4 = {m(x, 3)}$")
-        lines[2].set_text(rf"2. weigh and add:  $z = w \cdot x + b = {m(w, 2)} \cdot ({m(x, 3)}) + ({m(b, 2)}) = {m(z, 2)}$")
-        lines[3].set_text(rf"3. squash:  $p = \sigma({m(z, 2)}) = {p:.2f}$,  a {p:.0%} chance of comfortable")
+        lines[1].set_text(rf"input:  $x = ({T[i]:.1f} - 22) \div 4 = {m(x, 3)}$")
+        lines[2].set_text(rf"score:  $z = w \cdot x + b = {m(w, 2)} \cdot ({m(x, 3)}) + ({m(b, 2)}) = {m(z, 2)}$")
+        lines[3].set_text(rf"chance:  $p = \sigma({m(z, 2)}) = {p:.2f}$:  {p:.0%} chance of comfortable")
 
     def next_afternoon():
         t.state["afternoon"] = (t.state.get("afternoon", EX) + 7) % n
@@ -506,7 +551,7 @@ def page_s_curve(t):
     t.write(
         "Instead of one afternoon at a time, compute $p$ for every temperature and draw it. You get an "
         "S-shaped curve.",
-        "• $w$ sets how steep the S is, and whether it goes up ($w > 0$) or down ($w < 0$).",
+        "• $w$ sets how steep the S is, and whether it goes up ($w$ positive) or down ($w$ negative).",
         "• $b$ slides the S to the left or right.",
         "• The curve passes 50% where the score is 0, the crossing point of the last steps.",
         "The dots are the real votes: comfortable ones at the top (1), the others at the bottom (0). A good "
@@ -531,11 +576,11 @@ def page_not_enough(t):
         "again.",
         f"The red curve is the best single neuron, found by the computer. It is nearly flat: between "
         f"{best.min():.0%} and {best.max():.0%} everywhere. Rising would be wrong for the warm afternoons, "
-        "falling wrong for the cold ones, so it hardly dares to do either.",
+        "falling wrong for the cold ones. So it hardly dares to do either.",
         f"That's roughly the share of comfortable afternoons, {Y.mean():.0%}. The neuron has practically "
         "given up on the temperature!",
-        "What we would like is the dashed curve: low when it's cold, high in the middle, and low again when "
-        "it's warm. A bump.",
+        "We would like the dashed curve: low when it's cold, high in the middle, and low again when it's "
+        "warm. A bump.",
         Box("one neuron = one S-curve\nfor a bump we need more neurons"),
     )
 
@@ -609,8 +654,9 @@ def page_hidden(t):
         "Two neurons, both looking at the same input $x$. Each has its own weight and its own bias. The "
         "small number tells the two apart:",
         M(r"$h_1 = \sigma(w_1 x + b_1)$      $h_2 = \sigma(w_2 x + b_2)$"),
-        "Nothing new: each one is the neuron of the last part. We call their answers $h$, you'll see why "
-        "in a moment.",
+        r"Two letters side by side mean times: $w_1 x$ is $w_1 \cdot x$.",
+        "Nothing new: each neuron multiplies $x$ by its weight, adds its bias and squashes, as in the last part. "
+        "We call their answers $h$, you'll see why in a moment.",
         H("Try it"),
         "Make neuron 1 (green) rise at 18 °C and neuron 2 (red) rise at 26 °C.",
         "Tip: rising means a positive weight. 18 °C is $x = -1$, so choose $b_1 = w_1$. 26 °C is $x = 1$, "
@@ -655,14 +701,18 @@ def page_output(t):
     t.sliders(["v1", "v2", "c"], update)
     t.button([0.52, 0.035, 0.08, 0.06], "show me", show_me)
     t.write(
-        "A third neuron takes the two answers $h_1$ and $h_2$ as its inputs. It has a weight for each, "
-        "$v_1$ and $v_2$, and its own bias $c$:",
+        "A third neuron takes the two answers $h_1$ and $h_2$ as its inputs. It has a weight for each "
+        "answer, $v_1$ and $v_2$. It also has its own bias, $c$:",
         M(r"$p = \sigma(v_1 h_1 + v_2 h_2 + c)$"),
-        "Its answer $p$ is the chance of comfortable. Try $v_1 = 8$, $v_2 = -8$, $c = -4$, or click "
-        "'show me'. The table shows why this makes a bump:",
-        "• cold: $h_1 \\approx 0$, $h_2 \\approx 0$, so $z \\approx -4$ and $p$ is small.",
-        "• nice: $h_1 \\approx 1$, $h_2 \\approx 0$, so $z \\approx 8 - 4 = 4$ and $p$ is large.",
-        "• hot: $h_1 \\approx 1$, $h_2 \\approx 1$, so $z \\approx 8 - 8 - 4 = -4$, small again.",
+        "In words: each answer times its weight, plus the bias, squashed. $p$ is the chance of comfortable.",
+        "Try $v_1 = 8$, $v_2 = -8$ and $c = -4$, or click 'show me'. Then follow a nice afternoon, like "
+        r"22 °C in the table ($\approx$ means about):",
+        r"• neuron 1 says warm enough: $h_1 \approx 1$,",
+        r"• neuron 2 says not too warm: $h_2 \approx 0$,",
+        r"• score: $z \approx 8 \cdot 1 - 8 \cdot 0 - 4 = 4$,",
+        r"• chance: $p \approx \sigma(4) = 0.98$, large.",
+        "On cold afternoons both answers are about 0, on hot ones both about 1. Either way "
+        r"$z \approx -4$, and $p$ is small.",
         "A positive weight means: this answer speaks for 'comfortable'. A negative weight: against it.",
     )
 
@@ -688,8 +738,8 @@ def page_network(t):
         "the data: nobody tells them what to compute,",
         "• output layer: $p$, the answer of the network.",
         H("Count the knobs"),
-        "Every arrow has a weight, every neuron a bias: 4 weights and 3 biases, 7 knobs in total. They "
-        "show the values from your sliders.",
+        "Every arrow has a weight, every neuron a bias: 4 weights and 3 biases, 7 knobs in total. Other "
+        "texts call the knobs parameters. They show the values from your sliders.",
         "Big networks work exactly like this one. They just have more inputs, more neurons and more layers. "
         "The biggest have billions of knobs.",
         Box(r"7 knobs:  $w_1,\ b_1,\ w_2,\ b_2,\ v_1,\ v_2,\ c$"),
@@ -726,7 +776,7 @@ def page_forward(t):
                           rf"\sigma({m(z1, 2)}) = {h1:.2f}$     $h_2 = \sigma({m(z2, 2)}) = {h2:.2f}$")
         lines[3].set_text(rf"output:  $p = \sigma({m(g['v1'], 2)} \cdot {h1:.2f} + ({m(g['v2'], 2)}) \cdot {h2:.2f} "
                           rf"+ ({m(g['c'], 2)})) = \sigma({m(z, 2)}) = {p:.2f}$")
-        lines[4].set_text(f"answer: a {p:.0%} chance of comfortable")
+        lines[4].set_text(f"answer: {p:.0%} chance of comfortable")
 
     def next_afternoon():
         t.state["afternoon"] = (t.state.get("afternoon", EX) + 7) % n
@@ -737,11 +787,11 @@ def page_forward(t):
     t.write(
         "How does the network compute its answer? From left to right, one layer after the other. This is "
         "called the forward pass:",
-        "1. Rescale the temperature to $x$.",
+        "1. Turn the temperature into the input $x$.",
         "2. Hidden layer: both neurons compute their answer from $x$.",
         "3. Output layer: the last neuron computes $p$ from $h_1$ and $h_2$.",
-        "Every layer only needs the numbers of the layer before. The neurons show their answers; the "
-        "calculation is written out underneath.",
+        "Every layer only needs the numbers of the layer before. The circles show each neuron's answer. "
+        "Underneath, the calculation is written out.",
         H("Try it"),
         "Click 'next afternoon' and follow the numbers. (The knobs are the ones you set with the sliders. "
         f"If it looks odd, go back to step {no(page_output)} and click 'show me'.)",
@@ -782,13 +832,15 @@ def page_linear(t):
         "$w x + b$ directly?",
         "Switch it off ('without σ') and try to build a bump with the sliders. You can't!",
         "Without the squashing, every hidden answer is a straight line (top). And adding up straight lines "
-        "always gives a straight line again:",
+        "always gives a straight line again.",
+        "The output neuron multiplies each line by its weight, then adds its bias:",
         M(r"$v_1(w_1 x + b_1) + v_2(w_2 x + b_2) + c$"),
+        "Multiplied out and sorted, that is the same as:",
         M(r"$= (v_1 w_1 + v_2 w_2)\,x + (v_1 b_1 + v_2 b_2 + c)$"),
-        "That's just one weight times $x$ plus one bias: the whole network collapses into a single neuron, "
+        "That's just one weight times $x$, plus one bias. The whole network collapses into a single neuron, "
         "and a single neuron makes a single S.",
         Box("the bend in the hidden layer\ngives the network its power"),
-        "A function like σ that bends the score is called an activation function.",
+        "A switch like σ that bends the score is also called an activation function.",
     )
 
 
@@ -843,7 +895,7 @@ def page_penalty(t):
         "Let $q$ be the chance the network gave to what really happened:",
         "• the staff said comfortable: $q = p$,",
         "• the staff said not comfortable: $q = 1 - p$.",
-        "The penalty for this afternoon is",
+        "The penalty for this afternoon is minus the natural logarithm, ln, of $q$:",
         M(r"$-\ln q$"),
         "• $q = 1$: sure and right. No penalty at all.",
         "• $q = 0.5$: a coin flip. Penalty 0.69.",
@@ -877,8 +929,10 @@ def page_loss(t):
     t.sliders(KNOBS, update, columns=2)
     t.buttons([("show me", lambda: t.set_guess(**SUGGEST))], y=0.03 + 4 * 0.045, x=0.1, width=0.1, height=0.035)
     t.write(
-        f"Now compute the penalty for all {n} afternoons and take the average. That's the loss $L$:",
+        f"Now take the penalties of all {n} afternoons and average them. That's the loss $L$:",
         M(r"$L = \dfrac{1}{n} \sum\ (-\ln q_i)$"),
+        "In words: add up the penalties of all $n$ afternoons, then divide by $n$. The plot shows the result, "
+        "you never compute it yourself.",
         "One number for the whole network: the lower, the better. The big dots on the left are the "
         "expensive afternoons.",
         "The loss is also called log-loss or cross-entropy. If the network always said 50%, it would be "
@@ -971,8 +1025,8 @@ def page_nudge(t):
         name = PLAIN[key]
         info.set_text(f"L({name} = {v:6.2f}) = {L0:.4f}\nL({name} = {v + 0.01:6.2f}) = {L1:.4f}\n"
                       f"slope = {(L1 - L0):+.4f} / 0.01 = {slope:+.3f}\n\n"
-                      f"step: {name} <- {v:.2f} - {ETA:.0f} * ({slope:+.3f})\n"
-                      f"               = {v - ETA * slope:.2f}")
+                      f"new {name} = {v:.2f} - {ETA:.0f} × ({slope:+.3f})\n"
+                      f"{' ' * (len(name) + 5)}= {v - ETA * slope:.2f}")
 
     def downhill(count):
         key = KNOBS[choice[0]]
@@ -987,13 +1041,14 @@ def page_nudge(t):
               y=0.03 + 4 * 0.045, x=0.1, width=0.1, height=0.035)
     t.write(
         "Nudge the knob a tiny bit, say by 0.01, and compute the loss once more. The change, divided by "
-        "the nudge, is the slope (red line):",
+        "the nudge, is the slope (red line). Other texts call it the derivative:",
         M(r"slope $= \dfrac{L(\mathrm{knob} + 0.01) - L(\mathrm{knob})}{0.01}$"),
         "• slope negative: to the right the loss goes down. Turn the knob up.",
         "• slope positive: to the right the loss goes up. Turn the knob down.",
         "• slope zero: flat ground, the bottom of the valley.",
         "Both cases in one rule: move the knob against its slope.",
         M(r"knob $\leftarrow$ knob $-\ \eta \cdot$ slope"),
+        "In words: the knob becomes the knob minus η times the slope.",
         f"The learning rate η sets the size of the steps, here $\\eta = {ETA:.0f}$. A steep slope gives a big step, "
         "a gentle slope a small one.",
         "Click 'step downhill' a few times. Then pick another knob.",
@@ -1068,11 +1123,11 @@ def page_descent(t):
         "1. Find the slope of the loss for every knob (bars, top right).",
         "2. Move every knob a little against its own slope.",
         "3. Back to 1.",
-        "This is gradient descent. Almost every neural network learns this way. The list of all slopes is "
-        "called the gradient.",
+        "This is gradient descent, going downhill step by step. Almost every neural network learns this way. "
+        "The list of all slopes is called the gradient.",
         H("Try it"),
-        "Click 'play' and watch. For a while hardly anything happens. Then suddenly the bump forms, the loss "
-        "(bottom right) drops and levels off: the network has reached the bottom of a valley.",
+        "Click 'play' and watch. For a while hardly anything happens. Then suddenly the bump forms, and the "
+        "loss (bottom right) drops and levels off. The network has reached the bottom of a valley.",
         "The knobs start at random values, and nobody tells the hidden neurons what to do. They find "
         "'too cold' and 'too warm' all by themselves.",
     )
@@ -1125,9 +1180,10 @@ def page_learning_rate(t):
         "right. All runs start with the same random knobs.",
         "• η = 0.1: baby steps. After 3000 steps the network has hardly started.",
         "• η = 0.5 and 2: fine. 2 gets there faster.",
-        "• η = 10: much too big. The first steps shoot far past the valley and push both hidden neurons "
-        "into the flat end of the sigmoid. There the slopes are almost 0, and learning stops for good.",
+        "• η = 10: much too big, learning gets stuck.",
         "• η = 30: jumps around wildly and never settles.",
+        "With η = 10, the first steps shoot far past the valley. They push both hidden neurons into the flat "
+        "end of the sigmoid. There the slopes are almost 0, and learning stops for good.",
         "There is no formula for the best η. People try a few values. Modern training tools also adapt "
         "the step size while they learn.",
     )
@@ -1173,12 +1229,12 @@ def page_symmetry(t):
     t.button([0.27, 0.035, 0.1, 0.05], "back to start", restart)
     t.write(
         "Why start with random knobs? Try the obvious alternative: all knobs at 0 (left), and click 'play'.",
-        "Both hidden neurons start out identical. So they get exactly the same slopes, take exactly the "
-        "same steps, and stay twins forever: their curves lie on top of each other.",
+        "Both hidden neurons start out identical. So they get exactly the same slopes and take exactly the "
+        "same steps. They stay twins forever: their curves lie on top of each other.",
         "Two twins are no better than a single neuron. The bump never forms, the loss gets stuck.",
-        "Random starting knobs make the hidden neurons different from the very beginning, so each one can "
-        "find its own job (right).",
-        Box("start with small random knobs\nto break the symmetry"),
+        "Random starting knobs make the hidden neurons different from the start. So each one can find its "
+        "own job (right).",
+        Box("start with small random knobs,\nso the hidden neurons differ"),
     )
 
 
@@ -1210,8 +1266,10 @@ def page_why_backprop(t):
     tab.text(0, 0.93, "\n".join(rows).replace("-", "−"), family="monospace", fontsize=12, va="top", linespacing=1.7,
              bbox=dict(boxstyle="round,pad=0.6", fc="#f7f7f7", ec="#ddd"))
     t.write(
-        "To find seven slopes by nudging, the loss has to be computed eight times: once as it is, and once "
-        "more for every nudged knob. And that for every single step of training.",
+        "To find seven slopes by nudging, the loss has to be computed eight times. That's once as it is, and "
+        "once more for every nudged knob. And that for every single step of training.",
+        "The plot shows this for bigger networks, up to a language model: the network behind a chatbot. Its "
+        "scale grows 100-fold from line to line: $10^{2}$ is 100, $10^{4}$ is 10,000.",
         "A network with a billion knobs would need a billion loss calculations per step. Hopeless.",
         H("Backpropagation"),
         "Backpropagation finds all slopes at once. It runs forward through the network once, then backward "
@@ -1219,7 +1277,7 @@ def page_why_backprop(t):
         "three loss calculations, however many knobs there are.",
         "The last pages already used it behind the scenes. The table shows: same slopes as nudging, just "
         "much cheaper.",
-        Box("how it works, step by step:\npython backprop_tutor.py"),
+        Box("how it works, step by step: course 2,\npython backprop_tutor.py"),
     )
 
 
@@ -1265,13 +1323,17 @@ def page_humidity(t):
     t.write(
         f"The network from part 4 still gets {bad.sum()} of {n} afternoons wrong (red rings). Most of them "
         "have perfectly nice temperatures, and still people were unhappy.",
-        "The office also has a hygrometer, which measures the relative humidity of the air. Put it on a "
-        "second axis (right), and the reason shows: the rings are at very dry or very humid afternoons.",
+        "The office also has a humidity meter (a hygrometer). It measures the relative humidity: how damp the "
+        "air is, in percent of the most it can hold.",
+        "Put it on a second axis (right), and the reason shows. The rings are at very dry or very humid "
+        "afternoons.",
         "Comfortable afternoons form an island: not too cold, not too warm, not too dry, not too humid.",
         H("A second input"),
-        "The humidity gets rescaled just like the temperature, to a small number around 0:",
+        "The humidity becomes a small number around 0, just like the temperature. The temperature input is "
+        "now $x_1$, the humidity input $x_2$:",
         M(r"$x_1 = \dfrac{\mathrm{temperature} - 22}{4}$      $x_2 = \dfrac{\mathrm{humidity} - 50}{20}$"),
-        "50% becomes 0, 70% becomes 1, and 30% becomes −1.",
+        "In words: for the humidity, subtract 50, then divide by 20.",
+        "So 50% becomes 0, 70% becomes 1, and 30% becomes −1.",
     )
 
 
@@ -1300,9 +1362,10 @@ def page_line2d(t):
     t.write(
         "A neuron with two inputs has a weight for each of them, and one bias:",
         M(r"$p = \sigma(w_1 x_1 + w_2 x_2 + b)$"),
+        "In words: each input times its weight, plus the bias, squashed.",
         "The map shows its answer for every temperature and humidity: blue means comfortable, orange not.",
-        "The border where $p = 50\\%$ is where $w_1 x_1 + w_2 x_2 + b = 0$. That's always a straight line "
-        "(solid). The dashed lines are 10% and 90%.",
+        "The border where $p = 50\\%$ is where the score is 0: $w_1 x_1 + w_2 x_2 + b = 0$. That's always a "
+        "straight line (solid). The dashed lines are 10% and 90%.",
         "• $w_1$ and $w_2$ turn the line,",
         "• $b$ shifts it.",
         H("Try it"),
@@ -1358,7 +1421,7 @@ def page_wall(t):
               width=0.085, height=0.035)
     t.write(
         "In a network, a hidden neuron doesn't have to answer the whole question. It is enough if it "
-        "watches one side of its line, like a wall with an alarm: its answer is close to 1 on one side "
+        "watches one side of its line, like a wall with an alarm. Its answer is close to 1 on one side "
         "(red) and close to 0 on the other.",
         "Click the four buttons. Each one sets the knobs for a different alarm:",
         "• too cold: $w_1$ negative, $w_2 = 0$. Only the temperature counts, so the wall stands upright.",
@@ -1387,7 +1450,7 @@ def page_four_walls(t):
             ax.set_ylabel("")
     t.write(
         "Four hidden neurons, four walls. Each one watches one border of the comfortable island:",
-        "• neuron 1 rings below 18 °C ($x_1 < -1$),",
+        "• neuron 1 rings below 18 °C, where $x_1$ is below −1,",
         "• neuron 2 rings when it feels warmer than 26.5 °C,",
         "• neuron 3 rings below 22% humidity,",
         "• neuron 4 rings above 76% humidity.",
@@ -1446,7 +1509,7 @@ def page_combine(t):
     t.write(
         "The output neuron listens to all four alarms, each with the weight −8:",
         M(r"$p = \sigma(-8 h_1 - 8 h_2 - 8 h_3 - 8 h_4 + c)$"),
-        "With $c = 4$:",
+        "In words: each ringing alarm takes 8 away from the score, and the bias $c$ is added. With $c = 4$:",
         "• no alarm rings: $z = 4$, so $p = 98\\%$,",
         "• one alarm rings: $z = -8 + 4 = -4$, so $p = 2\\%$.",
         "Comfortable only if no alarm rings: the island appears. Now move the slider:",
@@ -1510,8 +1573,8 @@ def page_train2d(t):
     stop = t.play_button([0.365, 0.035, 0.085, 0.05], lambda: go(25))
     t.button([0.46, 0.035, 0.12, 0.05], "new random start", restart)
     t.write(
-        "Hand-built walls are fine for a toy. A real network has to find its own. This one has 2 inputs, "
-        "4 hidden neurons with 2 weights and a bias each, and an output neuron with 4 weights and a bias:",
+        "Hand-built walls are fine for a toy. A real network has to find its own. This one has 2 inputs and "
+        "4 hidden neurons, each with 2 weights and a bias. The output neuron has 4 weights and a bias:",
         M(r"$4 \cdot 3 + 5 = 17$ knobs"),
         f"It learns exactly like before: random start, gradient descent with $\\eta = {ETA:.0f}$. The dashed lines "
         "are the walls of the four hidden neurons, the red line the 50% border of the network.",
@@ -1544,9 +1607,9 @@ def page_learned(t):
     t.write(
         f"The network after {5000} steps from the first random start. Each map shows one hidden neuron: "
         "red where its answer is close to 1.",
-        "All four weights to the output neuron are negative: every hidden neuron has become an alarm, just "
+        "All four weights to the output neuron are negative. So every hidden neuron has become an alarm, just "
         "like the hand-built ones.",
-        "And it found the same walls: too cold, too dry, too warm, and a tilted wall for warm and humid "
+        "It found the same walls: too cold, too dry, too warm, and a tilted wall for warm and humid "
         "air. Nobody told it what comfortable means. It only saw the votes.",
         f"The output bias is $c = {NET2.c:.1f}$: comfortable if no alarm rings.",
         H("Don't expect this every time"),
@@ -1606,8 +1669,8 @@ def page_how_many(t):
         "• 3: three walls, a triangle.",
         "• 4: four walls. The island fits well.",
         "• 10: more walls than needed. The border starts to bend around single afternoons.",
-        "The numbers show the loss on the training afternoons and on the test afternoons, and the share of "
-        "test afternoons on the right side of the border (accuracy).",
+        "The numbers show the loss on the training afternoons and on the test afternoons. They also show "
+        "the accuracy: the share of test afternoons on the right side of the border.",
         "With 10 neurons the training loss is lowest, but the test loss is worse than with 4. More on that in "
         "two steps.",
     )
@@ -1700,7 +1763,7 @@ def page_overfitting(t):
         "strange bays and islands around them, and new afternoons get worse answers. This is overfitting.",
         H("What helps"),
         "• stop training when the test loss starts rising (in practice with a third set of afternoons),",
-        "• fewer neurons, or more data,",
+        "• fewer neurons, or more afternoons to learn from,",
         "• punishing big weights while training.",
     )
 
@@ -1763,17 +1826,21 @@ def page_test(t):
     z_new = H_new[0] @ NET2.v + NET2.c
     loud = int(np.argmax(H_new[0]))
     t.write(
-        f"Now the {n_test} test afternoons come back. The network has never seen them, so its results are an "
+        f"Now the {n_test} test afternoons come back. The network has never seen them. So its results are an "
         "honest preview of how it will do in the future.",
         f"Accuracy {acc:.0%}: {int(round(acc * n_test))} of {n_test} test afternoons are on the right side of the "
-        f"border. The table shows which mistakes happened. The loss on them is {loss_test:.2f}, close to the "
+        f"border. The grid 'Who is right?' shows which mistakes happened. The loss on them is {loss_test:.2f}, "
+        "close to the "
         f"{NET2.loss(X2, Y):.2f} on the training afternoons: no overfitting.",
-        f"A single neuron gets only {one_acc:.0%} right, less than always saying 'not comfortable'. The "
-        "scikit-learn network in nn.py, trained the same way, does as well as ours.",
+        f"A single neuron gets only {one_acc:.0%} right, less than always saying 'not comfortable'. The program "
+        "nn.py trains the same kind of network with scikit-learn, a ready-made collection of code. It does as "
+        "well as ours.",
         H("A new afternoon: 24 °C and 60 %"),
-        rf"rescale: $x_1 = 0.5$, $x_2 = 0.5$. Hidden layer: $h = ({', '.join(f'{v:.2f}' for v in H_new[0])})$. "
+        rf"Turned into inputs: $x_1 = 0.5$ and $x_2 = 0.5$. The hidden answers $h_1$ to $h_4$ are "
+        f"{', '.join(f'{v:.2f}' for v in H_new[0])}. "
         f"Only the '{alarm_name(*NET2.W[loud])}' alarm rings a little, with {H_new[0][loud]:.2f}.",
         M(rf"$p = \sigma({m(z_new, 2)}) = {p_new[0]:.2f}$"),
+        f"In words: the output neuron's score is {m(z_new, 2)}, so the chance of comfortable is {p_new[0]:.0%}.",
     )
 
 
@@ -1787,7 +1854,7 @@ def relu(z):
 @step("Other switches: ReLU")
 def page_relu(t):
     left, right = t.split(gap=0.07, ratio=0.4)
-    ax = style(t.axes(left), title="Two activation functions")
+    ax = style(t.axes(left), title="Two switches")
     grid = np.linspace(-4, 4, 400)
     ax.plot(grid, sigmoid(grid), color="#999", linewidth=2.5, label=r"sigmoid $\sigma(z)$")
     ax.plot(grid, relu(grid), color=C_NET, linewidth=3, label=r"ReLU $= \max(0, z)$")
@@ -1810,12 +1877,12 @@ def page_relu(t):
         "The sigmoid is not the only possible bend. Most modern networks use an even simpler one, the ReLU:",
         M(r"$\mathrm{ReLU}(z) = \max(0,\ z)$"),
         "Negative scores become 0, positive scores pass unchanged. A hinge instead of an S.",
-        "A ReLU neuron doesn't ring an alarm, it measures how far past its wall an afternoon is: 'how many "
+        "A ReLU neuron doesn't ring an alarm. It measures how far past its wall an afternoon is: 'how many "
         "degrees too cold'. The output neuron turns that into a bump again (right).",
         H("Why ReLU?"),
         "• It is extremely cheap to compute.",
         "• For positive scores its slope is always 1. The sigmoid is flat at both ends, and in networks with "
-        "many layers its small slopes multiply to almost nothing. backprop_tutor.py shows why that matters.",
+        "many layers its small slopes multiply to almost nothing. Course 2 shows why that matters.",
         "Everything else stays the same: layers, loss, gradient descent.",
     )
 
@@ -1835,16 +1902,15 @@ def page_deeper(t):
         for xx, yy in pos:
             node(ax, xx, yy, "", color=color, size=0.4)
         ax.text(x, -0.6, name, ha="center", fontsize=11, weight="bold", color="#555")
-    ax.text(4, 8.4, "simple features", ha="center", fontsize=11, color="#555")
+    ax.text(4, 8.4, "simple patterns", ha="center", fontsize=11, color="#555")
     ax.text(7, 8.4, "combinations", ha="center", fontsize=11, color="#555")
     ax.text(10, 8.4, "combinations of\ncombinations", ha="center", fontsize=11, color="#555")
     t.write(
         "Our network had one hidden layer. Nothing stops us from stacking more: every layer takes the answers "
         "of the layer before as its inputs. That's deep learning.",
         "Each layer can build on what the previous one found:",
-        "• In a network that recognizes photos, the first layer finds edges, the next one corners and "
-        "circles, then eyes and wheels, and finally faces and cars.",
-        "• In a language model the layers build from letters to words to meaning.",
+        "• For photos, the layers find edges, then corners and circles, then eyes and wheels, then faces and cars.",
+        "• In a language model, the network behind a chatbot, they build from letters to words to meaning.",
         H("Still the same recipe"),
         "Every neuron: weigh, add, bend. Training: a loss, the slopes of all knobs, a step downhill. Repeat, "
         "often for weeks on thousands of computers.",
@@ -1867,8 +1933,8 @@ def page_summary(t):
     t.write(
         H("A neural network in 8 steps"),
         "1.  Collect examples with answers, keep some for the test.",
-        "2.  Rescale the inputs to small numbers around 0.",
-        "3.  A neuron: weigh the inputs, add a bias, bend with an activation function.",
+        "2.  Turn the inputs into small numbers around 0.",
+        "3.  A neuron: weigh the inputs, add a bias, bend with a switch.",
         "4.  Hidden neurons draw lines, the output neuron combines them.",
         "5.  Loss: the average penalty $-\\ln q$ over all examples.",
         "6.  Slopes of the loss for every knob (backpropagation).",
@@ -1876,7 +1942,7 @@ def page_summary(t):
         "8.  Check on the test data. Watch out for overfitting.",
         H("What comes next"),
         "How backpropagation finds all slopes in one backward pass, from scratch and in small steps:",
-        Box("python backprop_tutor.py"),
+        Box("course 2: python backprop_tutor.py"),
     )
 
 

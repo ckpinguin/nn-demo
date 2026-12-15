@@ -1,0 +1,250 @@
+nn_tutor  1  The question
+    free 0.280 | maths 4 | long 0
+    unexplained: y
+nn_tutor  2  Learning from examples
+    free 0.307 | maths 0 | long 2
+    long (22 words): Training means: turn the knobs until the model's answers fit the examples, the afternoons where we already know how the staff voted.
+    long (24 words): At the end they show honestly how well the model works on afternoons it has never seen, just like an exam with new questions.
+nn_tutor  3  Small numbers around zero
+    free 0.287 | maths 6 | long 0
+    unexplained: x
+nn_tutor  4  Knob 1: the weight
+    free 0.311 | maths 7 | long 0
+    unexplained: \cdot, w, x, z
+nn_tutor  5  Knob 2: the bias
+    free 0.331 | maths 6 | long 0
+    unexplained: \cdot, b, w, x, z
+nn_tutor  6  A switch turns the score into a vote
+    free 0.383 | maths 5 | long 0
+    unexplained: \geq, \hat, b, w, y, z
+nn_tutor  7  A soft switch: the sigmoid
+    free 0.250 | maths 2 | long 0
+    unexplained: p, z
+    new terms: \sigma, e
+nn_tutor  8  The artificial neuron
+    free 0.317 | maths 1 | long 0
+    unexplained: \cdot, b, p, w, x, z
+nn_tutor  9  The neuron's answer for every temperature
+    free 0.419 | maths 5 | long 0
+    unexplained: b, p, w, y
+nn_tutor 10  One neuron is not enough
+    free 0.419 | maths 0 | long 2
+    long (21 words): Rising would be wrong for the warm afternoons, falling wrong for the cold ones, so it hardly dares to do either.
+    long (22 words): What we would like is the dashed curve: low when it's cold, high in the middle, and low again when it's warm.
+    unexplained: y
+nn_tutor 11  Idea: split the question in two
+    free 0.353 | maths 0 | long 0
+nn_tutor 12  Two neurons look at the temperature
+    free 0.400 | maths 8 | long 0
+    unexplained: b, h, w, x
+nn_tutor 13  A third neuron combines the answers
+    free 0.438 | maths 21 | long 0
+    unexplained: \approx, c, h, p, v, z
+nn_tutor 14  Your first neural network
+    free 0.285 | maths 5 | long 0
+    unexplained: b, c, h, p, v, w, x
+nn_tutor 15  Follow one afternoon through the network
+    free 0.385 | maths 5 | long 0
+    unexplained: \cdot, b, c, h, p, v, w, x
+nn_tutor 16  Why the squashing in the middle matters
+    free 0.251 | maths 4 | long 1
+    long (25 words): That's just one weight times X plus one bias: the whole network collapses into a single neuron, and a single neuron makes a single S.
+    unexplained: b, c, h, v, w, x
+nn_tutor 17  How wrong is one answer? The penalty
+    free 0.198 | maths 8 | long 0
+    unexplained: p, q
+    new terms: \ln
+nn_tutor 18  The loss: one number for the whole network
+    free 0.203 | maths 2 | long 0
+    unexplained: L, b, c, i, n, q, v, w
+    new terms: L, \sum
+nn_tutor 19  One knob at a time
+    free 0.440 | maths 0 | long 0
+    unexplained: L, b, c, v, w
+nn_tutor 20  Which way is downhill? Nudge the knob
+    free 0.197 | maths 4 | long 0
+    unexplained: L, \cdot, \leftarrow, b, c, v, w
+    new terms: \eta
+nn_tutor 21  All knobs at once: gradient descent
+    free 0.216 | maths 0 | long 1
+    long (22 words): Then suddenly the bump forms, the loss (bottom right) drops and levels off: the network has reached the bottom of a valley.
+    unexplained: L, b, c, v, w
+    new terms: gradient
+nn_tutor 22  The learning rate
+    free 0.390 | maths 0 | long 0
+    unexplained: L
+nn_tutor 23  Where to start? Not with all knobs at zero
+    free 0.435 | maths 0 | long 2
+    long (24 words): So they get exactly the same slopes, take exactly the same steps, and stay twins forever: their curves lie on top of each other.
+    long (21 words): Random starting knobs make the hidden neurons different from the very beginning, so each one can find its own job (right).
+    unexplained: h, p
+nn_tutor 24  Nudging is slow: backpropagation
+    free 0.272 | maths 0 | long 1
+    long (25 words): To find seven slopes by nudging, the loss has to be computed eight times: once as it is, and once more for every nudged knob.
+    unexplained: \mathdefault
+nn_tutor 25  Temperature is not the whole story
+    free 0.348 | maths 2 | long 1
+    long (21 words): Put it on a second axis (right), and the reason shows: the rings are at very dry or very humid afternoons.
+    unexplained: x
+nn_tutor 26  One neuron with two inputs draws a straight line
+    free 0.288 | maths 6 | long 0
+    unexplained: b, p, w, x
+nn_tutor 27  A hidden neuron is a wall with an alarm
+    free 0.412 | maths 3 | long 1
+    long (34 words): It is enough if it watches one side of its line, like a wall with an alarm: its answer is close to 1 on one side (red) and close to 0 on the other.
+    unexplained: b, w
+nn_tutor 28  Four walls around the island
+    free 0.492 | maths 1 | long 0
+    unexplained: h, x
+nn_tutor 29  The output neuron: comfortable if no alarm rings
+    free 0.323 | maths 9 | long 0
+    unexplained: c, h, p, x, z
+nn_tutor 30  Let the network find the walls itself
+    free 0.326 | maths 2 | long 1
+    long (25 words): This one has 2 inputs, 4 hidden neurons with 2 weights and a bias each, and an output neuron with 4 weights and a bias:
+    unexplained: L, \cdot
+nn_tutor 31  What the hidden neurons learned
+    free 0.407 | maths 1 | long 2
+    long (21 words): All four weights to the output neuron are negative: every hidden neuron has become an alarm, just like the hand-built ones.
+    long (21 words): And it found the same walls: too cold, too dry, too warm, and a tilted wall for warm and humid air.
+    unexplained: c, v
+nn_tutor 32  How many hidden neurons?
+    free 0.289 | maths 0 | long 1
+    long (28 words): The numbers show the loss on the training afternoons and on the test afternoons, and the share of test afternoons on the right side of the border (accuracy).
+    new terms: accuracy
+nn_tutor 33  Different starts, different results
+    free 0.306 | maths 0 | long 0
+nn_tutor 34  Too flexible: overfitting
+    free 0.228 | maths 0 | long 0
+    unexplained: L
+    new terms: overfitting
+nn_tutor 35  The honest test
+    free 0.241 | maths 4 | long 1
+    long (21 words): The network has never seen them, so its results are an honest preview of how it will do in the future.
+    unexplained: h, p, x
+nn_tutor 36  Other switches: ReLU
+    free 0.127 | maths 1 | long 1
+    long (22 words): A ReLU neuron doesn't ring an alarm, it measures how far past its wall an afternoon is: 'how many degrees too cold'.
+    unexplained: \max, h, p, x, z
+    new terms: ReLU
+nn_tutor 37  Deeper networks
+    free 0.300 | maths 0 | long 1
+    long (27 words): • In a network that recognizes photos, the first layer finds edges, the next one corners and circles, then eyes and wheels, and finally faces and cars.
+nn_tutor 38  Summary: the whole recipe
+    free 0.058 | maths 1 | long 0
+    unexplained: q
+backprop_tutor  1  Where we are, and where we go
+    free 0.128 | maths 0 | long 1
+    long (26 words): In nn_tutor.py a network learned by gradient descent: find the slope of the loss for every knob, then move every knob a little against its slope.
+    unexplained: L, \Sigma, b, c, h, p, v, w, x, z
+    new terms: gradient, L
+backprop_tutor  2  A slope is a ratio of two nudges
+    free 0.310 | maths 10 | long 0
+    unexplained: f, h, u
+backprop_tutor  3  Slopes of a plus box
+    free 0.414 | maths 11 | long 0
+    unexplained: a, b, s
+    new terms: \partial
+backprop_tutor  4  Slopes of a times box
+    free 0.375 | maths 14 | long 0
+    unexplained: \cdot, a, s, w
+backprop_tutor  5  The slope of the sigmoid
+    free 0.340 | maths 4 | long 0
+    unexplained: p, z
+    new terms: \sigma
+backprop_tutor  6  The slope of the penalty
+    free 0.364 | maths 6 | long 0
+    unexplained: p
+    new terms: \ln
+backprop_tutor  7  Boxes in a row: slopes multiply
+    free 0.353 | maths 7 | long 1
+    long (38 words): Like gears: if the first gear turns the second 3 times as fast, and the second turns the third 0.2 times as fast, then the third turns 3 × 0.2 = 0.6 times as fast as the first.
+    unexplained: s, u, v
+    new terms: chain\ rule
+backprop_tutor  8  The chain rule, written down
+    free 0.380 | maths 6 | long 2
+    long (21 words): This chain is a whole neuron with its penalty, for one afternoon: 24.0 °C, so X, and the staff said comfortable.
+    long (22 words): The nudge passes four boxes on its way to X, and each multiplies it by its slope (red frames under the boxes).
+    unexplained: L, \cdot, b, p, w, wx, x, z
+backprop_tutor  9  The neuron as a chain of boxes
+    free 0.409 | maths 8 | long 0
+    unexplained: L, b, p, w, wx, x, z
+backprop_tutor 10  Forward pass: values flow to the right
+    free 0.544 | maths 6 | long 1
+    long (21 words): For example, the slope of the σ box is X, and the slope for X in the times box is X.
+    unexplained: L, b, p, w, wx, x, z
+backprop_tutor 11  Backward pass: slopes flow to the left
+    free 0.301 | maths 4 | long 0
+    unexplained: L, b, p, w, wx, x, z
+backprop_tutor 12  A shortcut: blame = chance minus vote
+    free 0.388 | maths 5 | long 0
+    unexplained: L, \cdot, p, y, z
+    new terms: \delta
+backprop_tutor 13  The knobs get their slopes: blame × input
+    free 0.358 | maths 4 | long 1
+    long (24 words): An afternoon at 22 °C has X, so it gives the weight no slope at all: the weight had no effect on that afternoon.
+    unexplained: L, \cdot, b, w, x
+backprop_tutor 14  Check: nudge the knobs
+    free 0.466 | maths 5 | long 1
+    long (29 words): Compare with the slow way: nudge each knob by a tiny bit up and down, compute the penalty twice, and divide the difference by the size of the nudge.
+    unexplained: \cdot, p, x, y, z
+backprop_tutor 15  The network as boxes
+    free 0.382 | maths 2 | long 0
+    unexplained: L, \Sigma, \cdot, b, c, h, p, v, w, x, z
+backprop_tutor 16  Backward step 1: the output neuron
+    free 0.443 | maths 9 | long 0
+    unexplained: L, \Sigma, \cdot, b, c, h, p, v, w, x, y, z
+backprop_tutor 17  Backward step 2: blame for the hidden answers
+    free 0.309 | maths 14 | long 0
+    unexplained: L, \Sigma, \cdot, b, c, h, p, v, w, x, z
+backprop_tutor 18  Backward step 3: through the hidden switches
+    free 0.423 | maths 4 | long 0
+    unexplained: L, \Sigma, \cdot, b, c, h, p, v, w, x, z
+backprop_tutor 19  Backward step 4: the hidden knobs
+    free 0.265 | maths 2 | long 0
+    unexplained: L, \Sigma, \cdot, b, c, h, p, v, w, x, z
+backprop_tutor 20  All seven slopes, checked
+    free 0.424 | maths 0 | long 0
+backprop_tutor 21  A value used twice: add the slopes
+    free 0.289 | maths 5 | long 1
+    long (21 words): But in a network with two hidden layers, every answer of the first hidden layer feeds every neuron of the second.
+    unexplained: L, \Sigma, \cdot, b, c, h, p, v, w, x, z
+backprop_tutor 22  Many afternoons: average the slopes
+    free 0.300 | maths 1 | long 0
+    unexplained: L, b, c, i, n, v, w
+    new terms: \sum
+backprop_tutor 23  Many neurons: a table of weights
+    free 0.407 | maths 2 | long 0
+    unexplained: \cdot, x
+    new terms: @
+backprop_tutor 24  The forward pass in code
+    free 0.389 | maths 1 | long 1
+    long (26 words): The sizes (bottom left) help to read the code: in X @ self.W.T, the 2 columns of X meet the 2 inputs of every hidden neuron.
+    unexplained: p
+backprop_tutor 25  The backward pass in code
+    free 0.361 | maths 0 | long 0
+backprop_tutor 26  Gradient check: all 17 knobs
+    free 0.316 | maths 0 | long 1
+    long (25 words): For random knobs, compute all 17 slopes of the loss twice: with backprop from the code of the last step, and by nudging every knob.
+backprop_tutor 27  The training loop
+    free 0.510 | maths 0 | long 1
+    long (22 words): Put it all together, and training is a loop around one line (top left, the rest only keeps a history for plots):
+backprop_tutor 28  Any number of layers: a loop
+    free 0.255 | maths 0 | long 1
+    long (24 words): D @ W adds up the blame from all neurons an answer feeds: the rule of adding slopes of a value used several times.
+backprop_tutor 29  Blame fades in deep sigmoid networks
+    free 0.319 | maths 2 | long 2
+    long (23 words): On its way down, the blame passes every layer, and each one multiplies it (steps 2 and 3 of the backward pass) by
+    long (28 words): Even in the best case, with every neuron exactly in the middle of its S, a weight of 1 shrinks the blame to a quarter in every layer.
+    unexplained: \mathdefault, w
+backprop_tutor 30  ReLU keeps the blame alive
+    free 0.289 | maths 0 | long 1
+    long (28 words): These bars are measured, not imagined: random starting networks with 10 hidden layers on the office data, backprop with the loop of step 28, averaged over 20 starts.
+    unexplained: \mathdefault, z
+    new terms: ReLU
+backprop_tutor 31  Summary: backpropagation in five rules
+    free 0.154 | maths 2 | long 0
+    unexplained: L, \Sigma, b, c, h, p, v, w, x, y, z
+
+nn_tutor: 18 sentences over 20 words (longest 34: 'It is enough if it watches one side of its line, like a wall with an a'), 120 unexplained symbols, lowest free space 0.058 (step 38), 0 layout problems
+backprop_tutor: 15 sentences over 20 words (longest 38: 'Like gears: if the first gear turns the second 3 times as fast, and th'), 162 unexplained symbols, lowest free space 0.128 (step 1), 0 layout problems

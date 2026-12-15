@@ -1,0 +1,161 @@
+nn_tutor  1  The question
+    free 0.122 | maths 5 | long 0
+nn_tutor  2  Learning from examples
+    free 0.307 | maths 0 | long 0
+nn_tutor  3  Small numbers around zero
+    free 0.231 | maths 6 | long 0
+nn_tutor  4  Knob 1: the weight
+    free 0.311 | maths 8 | long 0
+nn_tutor  5  Knob 2: the bias
+    free 0.241 | maths 6 | long 0
+nn_tutor  6  A switch turns the score into a vote
+    free 0.292 | maths 5 | long 0
+nn_tutor  7  A soft switch: the sigmoid
+    free 0.250 | maths 2 | long 0
+    new terms: \sigma, e
+nn_tutor  8  The artificial neuron
+    free 0.317 | maths 1 | long 0
+nn_tutor  9  The neuron's answer for every temperature
+    free 0.419 | maths 5 | long 0
+nn_tutor 10  One neuron is not enough
+    free 0.453 | maths 0 | long 0
+nn_tutor 11  Idea: split the question in two
+    free 0.353 | maths 0 | long 0
+nn_tutor 12  Two neurons look at the temperature
+    free 0.310 | maths 11 | long 0
+nn_tutor 13  A third neuron combines the answers
+    free 0.202 | maths 17 | long 0
+nn_tutor 14  Your first neural network
+    free 0.285 | maths 5 | long 0
+nn_tutor 15  Follow one afternoon through the network
+    free 0.385 | maths 5 | long 0
+nn_tutor 16  Why the squashing in the middle matters
+    free 0.104 | maths 4 | long 0
+nn_tutor 17  How wrong is one answer? The penalty
+    free 0.164 | maths 9 | long 0
+    new terms: \ln
+nn_tutor 18  The loss: one number for the whole network
+    free 0.078 | maths 4 | long 0
+    new terms: L, \sum
+nn_tutor 19  One knob at a time
+    free 0.440 | maths 0 | long 0
+nn_tutor 20  Which way is downhill? Nudge the knob
+    free 0.107 | maths 4 | long 0
+    new terms: \eta
+nn_tutor 21  All knobs at once: gradient descent
+    free 0.216 | maths 0 | long 0
+    new terms: gradient
+nn_tutor 22  The learning rate
+    free 0.334 | maths 0 | long 0
+nn_tutor 23  Where to start? Not with all knobs at zero
+    free 0.435 | maths 0 | long 0
+nn_tutor 24  Nudging is slow: backpropagation
+    free 0.148 | maths 2 | long 0
+nn_tutor 25  Temperature is not the whole story
+    free 0.167 | maths 4 | long 0
+nn_tutor 26  One neuron with two inputs draws a straight line
+    free 0.197 | maths 6 | long 0
+nn_tutor 27  A hidden neuron is a wall with an alarm
+    free 0.412 | maths 3 | long 0
+nn_tutor 28  Four walls around the island
+    free 0.492 | maths 1 | long 0
+nn_tutor 29  The output neuron: comfortable if no alarm rings
+    free 0.289 | maths 10 | long 0
+nn_tutor 30  Let the network find the walls itself
+    free 0.326 | maths 2 | long 0
+nn_tutor 31  What the hidden neurons learned
+    free 0.407 | maths 1 | long 0
+nn_tutor 32  How many hidden neurons?
+    free 0.289 | maths 0 | long 0
+    new terms: accuracy
+nn_tutor 33  Different starts, different results
+    free 0.306 | maths 0 | long 0
+nn_tutor 34  Too flexible: overfitting
+    free 0.228 | maths 0 | long 0
+    new terms: overfitting
+nn_tutor 35  The honest test
+    free 0.116 | maths 5 | long 0
+nn_tutor 36  Other switches: ReLU
+    free 0.156 | maths 1 | long 0
+    new terms: ReLU
+nn_tutor 37  Deeper networks
+    free 0.334 | maths 0 | long 0
+nn_tutor 38  Summary: the whole recipe
+    free 0.058 | maths 1 | long 0
+backprop_tutor  1  Where we are, and where we go
+    free 0.094 | maths 0 | long 0
+    new terms: L, gradient
+backprop_tutor  2  A slope is a ratio of two nudges
+    free 0.254 | maths 13 | long 0
+backprop_tutor  3  Slopes of a plus box
+    free 0.331 | maths 13 | long 0
+    new terms: \partial
+backprop_tutor  4  Slopes of a times box
+    free 0.259 | maths 16 | long 0
+backprop_tutor  5  The slope of the sigmoid
+    free 0.155 | maths 5 | long 0
+    new terms: \sigma
+backprop_tutor  6  The slope of the penalty
+    free 0.213 | maths 10 | long 0
+    new terms: \ln
+backprop_tutor  7  Boxes in a row: slopes multiply
+    free 0.274 | maths 7 | long 0
+    new terms: chain\ rule
+backprop_tutor  8  The chain rule, written down
+    free 0.120 | maths 9 | long 0
+backprop_tutor  9  The neuron as a chain of boxes
+    free 0.351 | maths 8 | long 0
+backprop_tutor 10  Forward pass: values flow to the right
+    free 0.522 | maths 6 | long 0
+backprop_tutor 11  Backward pass: slopes flow to the left
+    free 0.301 | maths 4 | long 0
+backprop_tutor 12  A shortcut: blame = chance minus vote
+    free 0.151 | maths 6 | long 0
+    new terms: \delta
+backprop_tutor 13  The knobs get their slopes: blame × input
+    free 0.366 | maths 4 | long 0
+backprop_tutor 14  Check: nudge the knobs
+    free 0.410 | maths 5 | long 0
+backprop_tutor 15  The network as boxes
+    free 0.235 | maths 8 | long 0
+backprop_tutor 16  Backward step 1: the output neuron
+    free 0.387 | maths 9 | long 0
+backprop_tutor 17  Backward step 2: blame for the hidden answers
+    free 0.260 | maths 15 | long 0
+backprop_tutor 18  Backward step 3: through the hidden switches
+    free 0.314 | maths 4 | long 0
+backprop_tutor 19  Backward step 4: the hidden knobs
+    free 0.170 | maths 2 | long 0
+backprop_tutor 20  All seven slopes, checked
+    free 0.424 | maths 0 | long 0
+backprop_tutor 21  A value used twice: add the slopes
+    free 0.263 | maths 5 | long 0
+backprop_tutor 22  Many afternoons: average the slopes
+    free 0.153 | maths 3 | long 0
+    new terms: \sum
+backprop_tutor 23  Many neurons: a table of weights
+    free 0.224 | maths 2 | long 0
+    new terms: .T, @
+backprop_tutor 24  The forward pass in code
+    free 0.134 | maths 2 | long 0
+    new terms: def, return, self., \#
+backprop_tutor 25  The backward pass in code
+    free 0.156 | maths 1 | long 0
+    new terms: len, np.outer
+backprop_tutor 26  Gradient check: all 17 knobs
+    free 0.204 | maths 0 | long 0
+backprop_tutor 27  The training loop
+    free 0.239 | maths 0 | long 0
+    new terms: \eta
+backprop_tutor 28  Any number of layers: a loop
+    free 0.154 | maths 0 | long 0
+    new terms: ReLU
+backprop_tutor 29  Blame fades in deep sigmoid networks
+    free 0.173 | maths 3 | long 0
+backprop_tutor 30  ReLU keeps the blame alive
+    free 0.239 | maths 1 | long 0
+backprop_tutor 31  Summary: backpropagation in five rules
+    free 0.148 | maths 2 | long 0
+
+nn_tutor: 0 sentences over 20 words (longest 0: ''), 0 unexplained symbols, lowest free space 0.058 (step 38), 0 layout problems
+backprop_tutor: 0 sentences over 20 words (longest 0: ''), 0 unexplained symbols, lowest free space 0.094 (step 1), 0 layout problems
